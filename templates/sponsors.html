@@ -292,6 +292,22 @@ flex:0 0 auto;
 border:none;
 box-shadow:0 4px 14px rgba(12,35,56,0.12);
 }
+.sponsors-page a.spons-sponsor-card{
+text-decoration:none;
+color:inherit;
+transition:transform 0.2s ease,box-shadow 0.2s ease;
+}
+.sponsors-page a.spons-sponsor-card:hover,
+.sponsors-page a.spons-sponsor-card:focus-visible{
+transform:translateY(-3px);
+box-shadow:0 10px 22px rgba(12,35,56,0.2);
+}
+.sponsors-page a.spons-sponsor-card:focus-visible{
+outline:2px solid #2464a3;
+outline-offset:3px;
+}
+.sponsors-page a.spons-sponsor-card:hover span{color:#2464a3;}
+.sponsors-page .spons-sponsor-card .spons-ext{color:#2464a3;}
 .sponsors-page .spons-sponsor-card img{
 width:130px;
 height:130px;
@@ -495,34 +511,38 @@ height:95px;
 <div class="spons-sponsor-group">
 <h3>Exosphere sponsors ($1500+)</h3>
 <div class="spons-sponsor-grid">
-<div class="spons-sponsor-card">
+<a class="spons-sponsor-card" href="https://alumni.bxscience.edu" target="_blank" rel="noopener noreferrer" aria-label="Bronx Science Alumni Foundation website (opens in a new tab)">
 <img src="{{ url_for('static', filename='images/Sponsor Photos/bxscience-alumni-foundation.png') }}" alt="Bronx Science Alumni Foundation logo">
-<span>Bronx Science Alumni Foundation</span>
-</div>
-<div class="spons-sponsor-card">
+<span>Bronx Science Alumni Foundation <b class="spons-ext" aria-hidden="true">&#8599;</b></span>
+</a>
+<a class="spons-sponsor-card" href="https://abcmath.com" target="_blank" rel="noopener noreferrer" aria-label="ABC Math website (opens in a new tab)">
 <img src="{{ url_for('static', filename='images/Sponsor Photos/ABCMath.png') }}" alt="ABC Math logo">
-<span>ABC Math</span>
-</div>
+<span>ABC Math <b class="spons-ext" aria-hidden="true">&#8599;</b></span>
+</a>
 </div>
 </div>
 
 <div class="spons-sponsor-group">
 <h3>Mesosphere sponsors ($300–799)</h3>
 <div class="spons-sponsor-grid">
-<div class="spons-sponsor-card">
+<a class="spons-sponsor-card" href="https://www.janestreet.com" target="_blank" rel="noopener noreferrer" aria-label="Jane Street website (opens in a new tab)">
 <img src="{{ url_for('static', filename='images/Sponsor Photos/jane-street.webp') }}" alt="Jane Street logo">
-<span>Jane Street</span>
-</div>
+<span>Jane Street <b class="spons-ext" aria-hidden="true">&#8599;</b></span>
+</a>
 </div>
 </div>
 
 <div class="spons-sponsor-group">
 <h3>Stratosphere sponsors ($100–299)</h3>
 <div class="spons-sponsor-grid">
-<div class="spons-sponsor-card">
+<a class="spons-sponsor-card" href="https://www.nyfpb.com" target="_blank" rel="noopener noreferrer" aria-label="New York Finest Photo Booth website (opens in a new tab)">
+<img src="{{ url_for('static', filename='images/Sponsor Photos/nyfpb.png') }}" alt="New York Finest Photo Booth logo">
+<span>New York Finest Photo Booth <b class="spons-ext" aria-hidden="true">&#8599;</b></span>
+</a>
+<a class="spons-sponsor-card" href="https://voxel-magic.com" target="_blank" rel="noopener noreferrer" aria-label="Voxel Magic website (opens in a new tab)">
 <img src="{{ url_for('static', filename='images/Sponsor Photos/voxel-magic.webp') }}" alt="Voxel Magic logo">
-<span>Voxel Magic</span>
-</div>
+<span>Voxel Magic <b class="spons-ext" aria-hidden="true">&#8599;</b></span>
+</a>
 </div>
 </div>
 </div>

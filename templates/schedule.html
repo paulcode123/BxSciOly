@@ -90,18 +90,18 @@
                 </div>
                 <div class="flex gap-12 md:gap-16">
                     <div>
-                        <p class="font-serif text-6xl md:text-7xl leading-none text-[#101426]">6</p>
+                        <p id="count-inperson" class="font-serif text-6xl md:text-7xl leading-none text-[#101426]">5</p>
                         <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#5B6472] mt-3">In person</p>
                     </div>
                     <div>
-                        <p class="font-serif text-6xl md:text-7xl leading-none text-[#101426]">3</p>
+                        <p id="count-sat" class="font-serif text-6xl md:text-7xl leading-none text-[#101426]">3</p>
                         <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#5B6472] mt-3">Satellite</p>
                     </div>
                 </div>
             </div>
 
             <!-- Map + in-person list -->
-            <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start bg-white/75 border border-[#C9D6E2] p-6 md:p-10">
+            <div id="map-block" class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start bg-white/75 border border-[#C9D6E2] p-6 md:p-10">
                 <div class="lg:col-span-8">
                     <div id="comp-map"></div>
                 </div>
@@ -110,7 +110,7 @@
                     <p class="text-[#5B6472] text-sm font-semibold tracking-[0.2em] uppercase mb-5">In person</p>
                     <div class="border-b border-[#E3E7EE]">
 
-                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="42.4534" data-lng="-76.4735" data-place="Cornell University, Ithaca, NY">
+                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="42.4534" data-lng="-76.4735" data-end="2026-11-14" data-place="Cornell University, Ithaca, NY">
                             <span class="stop-num">1</span>
                             <span class="flex-1">
                                 <span class="block text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Nov 14</span>
@@ -119,17 +119,8 @@
                             </span>
                         </button>
 
-                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="41.836" data-lng="-72.564" data-place="South Windsor High School, South Windsor, CT">
+                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="40.7176" data-lng="-74.0139" data-end="2026-12-12" data-place="Stuyvesant High School, New York, NY">
                             <span class="stop-num">2</span>
-                            <span class="flex-1">
-                                <span class="block text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Dec 12</span>
-                                <span class="stop-name block font-serif uppercase text-2xl md:text-3xl leading-tight mt-1 text-[#101426]">South Windsor Invitational</span>
-                                <span class="stop-meta block text-[#5B6472] mt-2">South Windsor, CT &middot; Overnight</span>
-                            </span>
-                        </button>
-
-                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="40.7176" data-lng="-74.0139" data-place="Stuyvesant High School, New York, NY">
-                            <span class="stop-num">3</span>
                             <span class="flex-1">
                                 <span class="block text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Dec 12</span>
                                 <span class="stop-name block font-serif uppercase text-2xl md:text-3xl leading-tight mt-1 text-[#101426]">Stuyvesant Invitational</span>
@@ -137,8 +128,8 @@
                             </span>
                         </button>
 
-                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="40.8779" data-lng="-73.8906" data-place="Bronx High School of Science, Bronx, NY">
-                            <span class="stop-num">4</span>
+                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="40.8779" data-lng="-73.8906" data-end="2027-01-23" data-place="Bronx High School of Science, Bronx, NY">
+                            <span class="stop-num">3</span>
                             <span class="flex-1">
                                 <span class="block text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Jan 23</span>
                                 <span class="stop-name block font-serif uppercase text-2xl md:text-3xl leading-tight mt-1 text-[#101426]">Regionals Competition</span>
@@ -146,8 +137,8 @@
                             </span>
                         </button>
 
-                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="40.3431" data-lng="-74.6551" data-place="Princeton University, Princeton, NJ">
-                            <span class="stop-num">5</span>
+                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="40.3431" data-lng="-74.6551" data-end="2027-02-06" data-place="Princeton University, Princeton, NJ">
+                            <span class="stop-num">4</span>
                             <span class="flex-1">
                                 <span class="block text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Feb 6</span>
                                 <span class="stop-name block font-serif uppercase text-2xl md:text-3xl leading-tight mt-1 text-[#101426]">Princeton University Science Olympiad Invitational</span>
@@ -155,8 +146,8 @@
                             </span>
                         </button>
 
-                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="43.0367" data-lng="-76.0913" data-place="Le Moyne College, Syracuse, NY">
-                            <span class="stop-num">6</span>
+                        <button type="button" class="stop flex items-start gap-5 py-7 px-5" data-lat="43.0367" data-lng="-76.0913" data-end="2027-03-21" data-place="Le Moyne College, Syracuse, NY">
+                            <span class="stop-num">5</span>
                             <span class="flex-1">
                                 <span class="block text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Mar 21</span>
                                 <span class="stop-name block font-serif uppercase text-2xl md:text-3xl leading-tight mt-1 text-[#101426]">States Competition</span>
@@ -168,10 +159,10 @@
                 </div>
             </div>
 
-            <p class="text-xs text-[#8B93A7] mt-5 text-right">Map data &copy; <a href="https://www.openstreetmap.org/copyright" class="underline hover:text-[#2E86A6]" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+            <p id="osm-credit" class="text-xs text-[#8B93A7] mt-5 text-right">Map data &copy; <a href="https://www.openstreetmap.org/copyright" class="underline hover:text-[#2E86A6]" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
 
             <!-- Satellite events -->
-            <div class="reveal mt-24 md:mt-32">
+            <div id="sat-section" class="reveal mt-24 md:mt-32">
                 <div class="flex items-end justify-between gap-6 mb-8">
                     <div>
                         <p class="text-[#2E86A6] text-sm font-semibold tracking-[0.2em] uppercase mb-3">Satellite</p>
@@ -179,17 +170,17 @@
                     </div>
                 </div>
                 <div class="grid md:grid-cols-3 gap-6">
-                    <div class="sat-card p-8">
+                    <div class="sat-card p-8" data-end="2026-11-07">
                         <i class="fas fa-laptop sat-icon"></i>
                         <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Oct 31 &ndash; Nov 7</p>
                         <p class="font-serif uppercase text-3xl md:text-4xl leading-tight mt-3 text-[#101426]">Rickards</p>
                     </div>
-                    <div class="sat-card p-8">
+                    <div class="sat-card p-8" data-end="2026-12-05">
                         <i class="fas fa-laptop sat-icon"></i>
                         <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Nov 29 &ndash; Dec 5</p>
                         <p class="font-serif uppercase text-3xl md:text-4xl leading-tight mt-3 text-[#101426]">Boyceville Invitational</p>
                     </div>
-                    <div class="sat-card p-8">
+                    <div class="sat-card p-8" data-end="2027-04-25">
                         <i class="fas fa-laptop sat-icon"></i>
                         <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#2E86A6]">Apr 11 &ndash; Apr 25</p>
                         <p class="font-serif uppercase text-3xl md:text-4xl leading-tight mt-3 text-[#101426]">Lexington Invitational</p>
@@ -212,6 +203,22 @@
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
         }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Remove events that have already finished (an event stays up through its last day)
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        document.querySelectorAll('[data-end]').forEach(el => {
+            if (new Date(el.dataset.end + 'T00:00:00') < today) el.remove();
+        });
+        document.querySelectorAll('.stop').forEach((el, i) => { el.querySelector('.stop-num').textContent = i + 1; });
+        const satLeft = document.querySelectorAll('.sat-card').length;
+        document.getElementById('count-inperson').textContent = document.querySelectorAll('.stop').length;
+        document.getElementById('count-sat').textContent = satLeft;
+        if (!satLeft) document.getElementById('sat-section').style.display = 'none';
+        if (!document.querySelectorAll('.stop').length) {
+            document.getElementById('map-block').style.display = 'none';
+            document.getElementById('osm-credit').style.display = 'none';
+            return;
+        }
 
         // Map
         const map = L.map('comp-map', { scrollWheelZoom: false, attributionControl: false });
