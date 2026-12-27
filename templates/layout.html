@@ -3,6 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% set form_page = request.path.startswith(('/user', '/admin')) or request.path in ['/login', '/register', '/reset-password', '/post-registration'] %}
+    {% if not form_page %}
+    <script>
+        // Phones get the computer layout, zoomed out to fit the screen.
+        // Pages with forms keep the normal phone layout so the boxes are big enough to type in.
+        if (Math.min(screen.width, screen.height) < 768) {
+            document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1024');
+            document.documentElement.classList.add('phone-zoom');
+        }
+    </script>
+    {% endif %}
     <title>{% block title %}Bronx Science Olympiad{% endblock %}</title>
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon2.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -312,6 +323,7 @@
 
     <!-- Child pages can safely add their own CSS here without breaking the header -->
     {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/phone_zoom.css') }}">
 </head>
 <body>
     <header>
@@ -375,6 +387,10 @@
         // Mobile dropdown functionality
         document.addEventListener('DOMContentLoaded', function() {
             // Handle mobile dropdown clicks
+            function tapMenus() {
+                return window.innerWidth <= 768 || document.documentElement.classList.contains('phone-zoom');
+            }
+
             function setupMobileDropdowns() {
                 const dropdowns = document.querySelectorAll('.dropdown');
                 
@@ -383,8 +399,8 @@
                     
                     if (dropdownLink) {
                         dropdownLink.addEventListener('click', function(e) {
-                            // Only handle click on mobile (viewport width <= 768px)
-                            if (window.innerWidth <= 768) {
+                            // Tap to open on phones and narrow windows
+                            if (tapMenus()) {
                                 e.preventDefault();
                                 
                                 // Close other dropdowns
@@ -403,7 +419,7 @@
                 
                 // Close dropdowns when clicking outside
                 document.addEventListener('click', function(e) {
-                    if (window.innerWidth <= 768) {
+                    if (tapMenus()) {
                         if (!e.target.closest('.dropdown')) {
                             dropdowns.forEach(dropdown => {
                                 dropdown.classList.remove('active');
@@ -419,7 +435,7 @@
             // Re-initialize on window resize
             window.addEventListener('resize', function() {
                 const dropdowns = document.querySelectorAll('.dropdown');
-                if (window.innerWidth > 768) {
+                if (!tapMenus()) {
                     // Remove active classes on desktop
                     dropdowns.forEach(dropdown => {
                         dropdown.classList.remove('active');

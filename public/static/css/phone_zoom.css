@@ -1,0 +1,124 @@
+/* Phones show the computer layout zoomed out to a 1024px-wide page (see the script at the
+   top of layout.html). Text and labels are scaled up here so they stay readable. */
+
+html.phone-zoom {
+    font-size: 21px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Header: one row, like on a computer */
+html.phone-zoom header { padding: 14px 0; }
+html.phone-zoom .logo img { height: 64px; }
+html.phone-zoom .logo h2 { font-size: 40px; white-space: nowrap; }
+html.phone-zoom header nav ul { margin: 0; }
+html.phone-zoom header nav ul li { margin-left: 4px; }
+html.phone-zoom header nav > ul > li > a {
+    display: inline-block;
+    padding: 16px 14px;
+    font-size: 25px;
+    white-space: nowrap;
+}
+html.phone-zoom header nav > ul > li > a > i:first-child { display: none; }
+
+/* Menus open on tap */
+html.phone-zoom .dropdown:hover .dropdown-content { display: none; }
+html.phone-zoom .dropdown.active .dropdown-content {
+    display: block;
+    transform: none;
+    opacity: 1;
+    min-width: 440px;
+}
+html.phone-zoom .dropdown-content a { font-size: 25px; padding: 22px 24px; }
+html.phone-zoom .dropdown-content a i { width: 36px; margin-right: 14px; flex-shrink: 0; }
+
+/* A phone screen is tall, so heights based on the screen become computer-like heights */
+html.phone-zoom .hero-section,
+html.phone-zoom .hero-section > .relative.z-10,
+html.phone-zoom .hero-section > .flex.items-center { min-height: 640px !important; }
+html.phone-zoom .dept-hero { height: 480px; }
+html.phone-zoom .what-we-do-hero { height: auto; min-height: 560px; }
+html.phone-zoom .what-we-do-hero-logo img { max-height: 280px; }
+html.phone-zoom .gallery-hero { height: 760px; }
+
+/* Home */
+html.phone-zoom #home h1 { font-size: 92px; }
+html.phone-zoom #home img { width: 420px; height: 420px; }
+html.phone-zoom #home .md\:gap-16 { gap: 24px; }
+html.phone-zoom #home .md\:gap-14 { gap: 40px; }
+html.phone-zoom #home .md\:ml-12 { margin-left: 0; }
+html.phone-zoom .btn-primary,
+html.phone-zoom .btn-outline,
+html.phone-zoom .btn-ghost { font-size: 22px; }
+
+/* Schedule */
+html.phone-zoom .map-page-wrapper h1 { font-size: 110px; }
+html.phone-zoom .map-page-wrapper .md\:gap-16 { gap: 40px; }
+
+/* Event pages */
+html.phone-zoom .learn-text { font-size: 20px; }
+html.phone-zoom .type-label,
+html.phone-zoom .section-label,
+html.phone-zoom .team-badge { font-size: 16px; }
+
+/* Sponsors */
+html.phone-zoom .sponsors-page .spons-eyebrow { font-size: 18px; }
+html.phone-zoom .sponsors-page .spons-hero p,
+html.phone-zoom .sponsors-page .spons-rung .spons-tier-desc,
+html.phone-zoom .sponsors-page .spons-note,
+html.phone-zoom .sponsors-page .spons-cta,
+html.phone-zoom .sponsors-page p { font-size: 21px; }
+html.phone-zoom .sponsors-page .spons-sponsor-card span { font-size: 18px; }
+
+/* Gallery */
+html.phone-zoom .hero-eyebrow,
+html.phone-zoom .section-eyebrow,
+html.phone-zoom .count-badge,
+html.phone-zoom .album-card .info .date,
+html.phone-zoom .gallery-hero .small { font-size: 18px; }
+html.phone-zoom .hero-sub,
+html.phone-zoom .hero-cta,
+html.phone-zoom .albums-heading p,
+html.phone-zoom .album-view-header .meta,
+html.phone-zoom .lightbox-caption { font-size: 21px; }
+
+/* Competition lists on Home and Schedule */
+html.phone-zoom #cal-grid { column-gap: 24px; }
+html.phone-zoom #cal-grid > * { min-width: 0; }
+html.phone-zoom #cal-grid .cal-row { gap: 20px; padding: 34px 10px; }
+html.phone-zoom #cal-grid .cal-name { font-size: 34px; }
+html.phone-zoom #map-block { padding: 28px; column-gap: 36px; }
+html.phone-zoom #map-block > :nth-child(1) { grid-column: span 7 / span 7; }
+html.phone-zoom #map-block > :nth-child(2) { grid-column: span 5 / span 5; min-width: 0; }
+html.phone-zoom #map-block .stop-name { font-size: 28px; }
+html.phone-zoom #cal-grid .cal-row > :first-child { width: 150px; }
+html.phone-zoom #cal-grid .cal-row > :first-child p:nth-child(2) { font-size: 76px; }
+html.phone-zoom #cal-grid .cal-row > :last-child p:last-child { flex-wrap: nowrap; }
+
+/* Home: keep the logo glow on the page, and give the alumni cards more room */
+html.phone-zoom #home { overflow: hidden; }
+html.phone-zoom #alumni .alumni-card { padding: 12px 6px; }
+html.phone-zoom #alumni .alumni-card img { max-width: 92%; }
+html.phone-zoom #alumni .alumni-card .w-24 { width: 100%; height: 92px; }
+html.phone-zoom #alumni .md\:p-10 { padding: 26px; }
+html.phone-zoom #alumni .md\:gap-8 { gap: 24px; }
+
+/* Sponsor tiers: wider middle column */
+html.phone-zoom .sponsors-page .spons-rung {
+    grid-template-columns: 175px 1fr 150px;
+    gap: 14px;
+    padding: 24px;
+}
+
+/* Schedule: satellite cards */
+html.phone-zoom #sat-section .sat-card { min-width: 320px; }
+
+html.phone-zoom #comp-map { height: 900px; }
+html.phone-zoom .hero-heading > .text-6xl,
+html.phone-zoom .hero-section h1 > :first-child { font-size: 104px; }
+html.phone-zoom .team-badge { white-space: nowrap; flex-shrink: 0; }
+
+/* Gallery buttons big enough to tap */
+html.phone-zoom .lightbox-close { font-size: 72px; padding: 10px 16px; }
+html.phone-zoom .lightbox-nav { width: 100px; height: 100px; font-size: 44px; background: rgba(10, 20, 32, 0.6); }
+html.phone-zoom .back-btn { font-size: 24px; padding: 18px 26px; }
